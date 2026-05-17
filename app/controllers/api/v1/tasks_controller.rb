@@ -37,6 +37,26 @@ module Api
         head :no_content
       end
 
+      def attach_tag
+        result = Tasks::Tags::Attach.call(
+          task_id: params[:id],
+          tag_name: params[:tag_name]
+        )
+
+        render json: result
+      end
+
+      def detach_tag
+        task = Task.find(params[:id])
+
+        result = Tasks::Tags::Detach.call(
+          task: task,
+          tag_id: params[:tag_id]
+        )
+
+        render json: result
+      end
+
       private
 
       def task_params

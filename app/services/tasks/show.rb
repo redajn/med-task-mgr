@@ -28,7 +28,8 @@ module Tasks
     private
 
     def occurs?
-      return @task,date == @date if @task.recurrence.nil?
+      debugger
+      return @task.date == @date if @task.recurrence.nil?
 
       Recurrences::Evaluator.occurs?(
         @task.recurrence,

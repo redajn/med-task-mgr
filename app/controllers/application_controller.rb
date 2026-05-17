@@ -16,4 +16,22 @@ class ApplicationController < ActionController::API
         error: e.message
       }, status: :unprocessable_entity
   end
+
+  rescue_from ActiveRecord::RecordInvalid do |e|
+    render json: {
+      error: e.message
+    }, status: :unprocessable_entity
+  end
+
+  rescue_from Tags::Destroy::SystemTagError  do |e|
+    render json: {
+      error: e.message
+    }, status: :unprocessable_entity
+  end
+
+  rescue_from Tags::Update::SystemTagError  do |e|
+    render json: {
+      error: e.message
+    }, status: :unprocessable_entity
+  end
 end
