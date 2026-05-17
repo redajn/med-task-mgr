@@ -2,18 +2,15 @@
 
 REST API для трекера задач медицинского персонала.
 
-## Stack
-
-* Ruby 3.4+
-* Rails API
-* PostgreSQL 16
-
-
 # Запуск
 
 ```bash
-docker compose up
+docker compose up -d --build
 ```
+
+## Stack
+* Ruby 3.4+
+* PostgreSQL 16
 
 # Архитектурные заметки
 

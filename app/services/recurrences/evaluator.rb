@@ -7,9 +7,9 @@ module Recurrences
       when "monthly"
         monthly_occurs?(recurrence, date)
       when "specific_dates"
-        specific_dates_occures?(recurrence, date)
+        specific_dates_occurs?(recurrence, date)
       when "odd_even"
-        odd_even_occure?(recurrence, date)
+        odd_even_occurs?(recurrence, date)
       else
         false
       end
