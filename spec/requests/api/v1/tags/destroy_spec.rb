@@ -1,7 +1,7 @@
 require "rails_helper"
 
 RSpec.describe "DELETE /api/v1/tags/:id", type: :request do
-  context "whet user tag" do
+  context "user tag" do
     let!(:tag) { Tag.create!(name: "urgent", user_id: 1) }
 
     it "deletes tag" do
@@ -13,7 +13,7 @@ RSpec.describe "DELETE /api/v1/tags/:id", type: :request do
     end
   end
 
-  context "when system tag" do
+  context "system tag" do
     let!(:system_tag) { Tag.create!(name: "отчетность", system: true) }
 
     it "does not allow destroy" do

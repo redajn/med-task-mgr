@@ -1,11 +1,5 @@
 module Tags
   class Update
-    class SystemTagError < StandardError
-      def initialize
-        super("System tags cannot be modified")
-      end
-    end
-
     def self.call(tag_id:, params:)
       new(tag_id, params).call
     end
@@ -33,7 +27,7 @@ module Tags
     def validate_system_tag!
       return unless @tag.system?
 
-      raise SystemTagError
+      raise ValidationError, "System tags cannot be modified"
     end
   end
 end

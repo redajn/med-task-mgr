@@ -1,11 +1,5 @@
 module Tasks
   class Update
-    class InvalidOccurrenceDateError < StandardError
-      def initialize
-        super("Task does not occur on given date")
-      end
-    end
-
     def self.call(task_id:, params:)
       new(task_id, params).call
     end
@@ -98,7 +92,7 @@ module Tasks
 
       return if valid
 
-      raise InvalidOccurrenceDateError
+      raise ValidationError, "Task does not occur on given date"
     end
 
     def cleanup_invalid_occurrences(recurrence)

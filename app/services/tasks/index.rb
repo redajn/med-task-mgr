@@ -7,6 +7,8 @@ module Tasks
     def initialize(params)
       @params = params
 
+      validate_params!
+
       @from = Date.parse(params["from"])
       @to = Date.parse(params["to"])
 
@@ -63,8 +65,8 @@ module Tasks
         title: task.title,
         description: task.description,
         date: date,
-        start_time: (occurrence&.start_time || task.start_time).strftime("%H:%M"),
-        end_time: (occurrence&.end_time || task.end_time).strftime("%H:%M"),
+        start_time: (occurrence&.start_time || task.start_time)&.strftime("%H:%M"),
+        end_time: (occurrence&.end_time || task.end_time)&.strftime("%H:%M"),
         status: occurrence&.status || "pending"
       }
     end
@@ -85,6 +87,35 @@ module Tasks
       return true if @statuses.blank?
 
       @statuses.include?(item[:status])
+    end
+
+    def validate_params!
+      validate_presence!
+      validate_dates!
+      validate_range!
+    end
+
+    def validate_presence!
+      raise ValidationError, "from is required" if @params["from"].blank?
+      raise ValidationError, "to is required" if @params["to"].blank?
+    end
+
+    def validate_dates!
+      Date.parse(@params["from"])
+      Date.parse(@params["to"])
+    rescue Date::Error
+      raise ValidationError, "invalid date format"
+    end
+
+    def validate_range!
+      from = Date.parse(@params["from"])
+      to = Date.parse(@params["to"])
+
+      raise ValidationError, "from must be <= to" if from > to
+
+      if (to - from).to_i > 366
+        raise ValidationError, "range is too large"
+      end
     end
   end
 end

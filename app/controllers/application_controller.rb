@@ -5,12 +5,6 @@ class ApplicationController < ActionController::API
     }, status: :not_found
   end
 
-  rescue_from Tasks::Update::InvalidOccurrenceDateError do |e|
-    render json: {
-      error: e.message
-    }, status: :unprocessable_entity
-  end
-
   rescue_from ArgumentError do |e|
     render json: {
         error: e.message
@@ -23,13 +17,13 @@ class ApplicationController < ActionController::API
     }, status: :unprocessable_entity
   end
 
-  rescue_from Tags::Destroy::SystemTagError  do |e|
+  rescue_from ActionDispatch::Http::Parameters::ParseError do |e|
     render json: {
       error: e.message
-    }, status: :unprocessable_entity
+    }, status: :bad_request
   end
 
-  rescue_from Tags::Update::SystemTagError  do |e|
+  rescue_from ValidationError do |e|
     render json: {
       error: e.message
     }, status: :unprocessable_entity

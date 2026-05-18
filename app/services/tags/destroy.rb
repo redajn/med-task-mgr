@@ -1,11 +1,5 @@
 module Tags
   class Destroy
-    class SystemTagError < StandardError
-      def initialize
-        super("System tags cannot be deleted")
-      end
-    end
-
     def self.call(tag_id:)
       new(tag_id).call
     end
@@ -27,7 +21,7 @@ module Tags
     def validate_system_tag!
       return unless @tag.system?
 
-      raise SystemTagError
+      raise ValidationError, "System tags cannot be deleted"
     end
   end
 end
