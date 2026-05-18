@@ -8,6 +8,6 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-["отчетность", "операции", "звонок"].each do |name|
+[ "отчетность", "операции", "звонок" ].each do |name|
   Tag.find_or_create_by!(name: name, system: true)
 end

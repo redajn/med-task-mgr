@@ -36,7 +36,7 @@ module Tasks
       Occurrence
         .where(task_id: tasks.map(&:id))
         .where(date: @from..@to)
-        .index_by { |o| [o.task_id, o.date] }
+        .index_by { |o| [ o.task_id, o.date ] }
     end
 
     def build_calendar(tasks, occurrences)
@@ -46,7 +46,7 @@ module Tasks
         tasks.each do |task|
           next unless occurs_on?(task, date)
 
-          occurrence = occurrences[[task.id, date]]
+          occurrence = occurrences[[ task.id, date ]]
 
           item = build_item(task, occurrence, date)
 

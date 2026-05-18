@@ -20,7 +20,7 @@ RSpec.describe "Tasks API", type: :request do
             type: :object,
             properties: {
               type: { type: :string, example: "daily" },
-              config: { type: :object, example: {"interval": 1} }
+              config: { type: :object, example: { "interval": 1 } }
             }
           }
         },
@@ -108,7 +108,7 @@ RSpec.describe "Tasks API", type: :request do
             type: :object,
             properties: {
               type: { type: :string, example: "daily" },
-              config: { type: :object, example: {"interval": 1} }
+              config: { type: :object, example: { "interval": 1 } }
             }
           }
         }
@@ -161,7 +161,7 @@ RSpec.describe "Tasks API", type: :request do
         properties: {
           tag_name: { type: :string }
         },
-        required: ["tag_name"]
+        required: [ "tag_name" ]
       }
 
       response "200", "ok" do

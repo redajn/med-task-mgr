@@ -80,7 +80,7 @@ RSpec.describe "GET /api/v1/tasks", type: :request do
           user_id: user_id,
           from: from,
           to: to,
-          statuses: ["done"]
+          statuses: [ "done" ]
         }
 
         body = JSON.parse(response.body)

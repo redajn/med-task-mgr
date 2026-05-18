@@ -10,7 +10,7 @@ class CreateOccurrences < ActiveRecord::Migration[8.0]
       t.timestamps
     end
 
-    add_index :occurrences, [:task_id, :date], unique: true
+    add_index :occurrences, [ :task_id, :date ], unique: true
     add_index :occurrences, :date
     add_index :occurrences, :status
   end
